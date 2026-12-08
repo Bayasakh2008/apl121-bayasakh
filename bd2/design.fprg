@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Tsag agaaryn udriin temdeglel - design"/>
+        <attribute name="authors" value="user"/>
+        <attribute name="about" value="Undsen tses + hamgiin huiten udriig olox algoritm (struct baixgui tul hemiin massivaar dursleev)"/>
+        <attribute name="saved" value="2026-12-07 01:46:18 PM"/>
+        <attribute name="created" value="dXNlcjtVU0VSOzIwMjYtMTItMDc7MDM6MDA6MDAgUE0="/>
+        <attribute name="edited" value="dXNlcjtVU0VSOzIwMjYtMTItMDc7MDM6MDA6MDAgUE07MTs="/>
+        <attribute name="edited" value="WDEzO1NBRElPOzIwMjYtMTItMDc7MDE6NDY6MTggUE07MzsxOTUw"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="choice, n, i, minIdx" type="Integer" array="False" size=""/>
+            <declare name="sum" type="Real" array="False" size=""/>
+            <declare name="temps" type="Real" array="True" size="100"/>
+            <assign variable="n" expression="0"/>
+            <assign variable="choice" expression="-1"/>
+            <while expression="choice &lt;&gt; 0">
+                <output expression="&quot;1. Nemeh  2. Hamgiin huiten  3. Dundaj  0. Garah&quot;" newline="True"/>
+                <input variable="choice"/>
+                <if expression="choice = 1">
+                    <then>
+                        <if expression="n &lt; 100">
+                            <then>
+                                <input variable="temps[n]"/>
+                                <assign variable="n" expression="n + 1"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;Ugugdliin san duursen&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else>
+                        <if expression="choice = 2">
+                            <then>
+                                <if expression="n = 0">
+                                    <then>
+                                        <output expression="&quot;Ugugdul alga&quot;" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <assign variable="minIdx" expression="0"/>
+                                        <for variable="i" start="1" end="n - 1" direction="inc" step="1">
+                                            <if expression="temps[i] &lt; temps[minIdx]">
+                                                <then>
+                                                    <assign variable="minIdx" expression="i"/>
+                                                </then>
+                                                <else/>
+                                            </if>
+                                        </for>
+                                        <output expression="&quot;Hamgiin huiten: &quot; &amp; (minIdx + 1) &amp; &quot;-r udur, &quot; &amp; temps[minIdx] &amp; &quot;C&quot;" newline="True"/>
+                                    </else>
+                                </if>
+                            </then>
+                            <else>
+                                <if expression="choice = 3">
+                                    <then>
+                                        <if expression="n = 0">
+                                            <then>
+                                                <output expression="&quot;Ugugdul alga&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <assign variable="sum" expression="0"/>
+                                                <for variable="i" start="0" end="n - 1" direction="inc" step="1">
+                                                    <assign variable="sum" expression="sum + temps[i]"/>
+                                                </for>
+                                                <output expression="&quot;Dundaj temperature: &quot; &amp; sum / n &amp; &quot;C&quot;" newline="True"/>
+                                            </else>
+                                        </if>
+                                    </then>
+                                    <else>
+                                        <if expression="choice &lt;&gt; 0">
+                                            <then>
+                                                <output expression="&quot;Buruu songolt!&quot;" newline="True"/>
+                                            </then>
+                                            <else/>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </while>
+        </body>
+    </function>
+</flowgorithm>
